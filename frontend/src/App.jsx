@@ -22,7 +22,7 @@ function FullPageLoader() {
     </div>
   )
 }
-
+  
 function PrivateRoute({ children }) {
   const { user, loading } = useAuth()
   if (loading) return <FullPageLoader/>

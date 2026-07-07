@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     'clients',
     'reports',
     'notifications',
+    'email_form',
 ]
 
 MIDDLEWARE = [
@@ -96,7 +97,19 @@ SIMPLE_JWT = {
     'ROTATE_REFRESH_TOKENS': True,
 }
 
-CORS_ALLOWED_ORIGINS = ['http://localhost:5173','http://localhost:3000','http://127.0.0.1:5173']
+if DEBUG:
+    CORS_ALLOWED_ORIGINS = ['http://localhost:5173',
+                            'http://localhost:3000',
+                            'http://127.0.0.1:5173', 
+                            'http://localhost:5500', 
+                            'https://plsofttech.com']
+    CORS_ALLOW_ALL_ORIGINS = True
+else:
+    CORS_ALLOWED_ORIGINS = ['https://plsofttech.com',
+                            "https://admin.plsofttech.com",]
+    
+    
+    
 CORS_ALLOW_CREDENTIALS = True
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME':'django.contrib.auth.password_validation.MinimumLengthValidator','OPTIONS':{'min_length':4}},
@@ -114,3 +127,28 @@ EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'PL Soft Tech HR <hr@plsofttech.com>')
 COMPANY_NAME = 'PL Soft Tech Solutions'
 FRONTEND_LOGIN_URL = os.environ.get('FRONTEND_LOGIN_URL', 'http://localhost:5173/login')
+
+
+JAZZMIN_SETTINGS = {
+    "site_title": "PL Soft Tech Admin",
+    "site_header": "PL Soft Tech",
+    "site_brand": "PL Soft Tech",
+    # "site_logo": "images/pl-logo.jpeg",
+    # "login_logo": "images/pl-logo.jpeg",
+    # "login_logo_dark": "images/pl-logo.jpeg",
+
+    # "site_icon": "images/favicon.ico",
+
+    "welcome_sign": "Welcome to PL Soft Tech Admin Panel",
+
+    "copyright": "PL Soft Tech Solutions",
+
+    "topmenu_links": [
+        {"name": "Website", "url": "https://plsofttech.com", "new_window": True},
+    ],
+
+    "show_sidebar": True,
+    "navigation_expanded": True,
+
+
+}

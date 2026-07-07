@@ -1,7 +1,8 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  // baseURL: 'http://localhost:8005/api',
+  baseURL: 'https://adminapi.plsofttech.com/api',
   headers: { 'Content-Type': 'application/json' },
 })
 
@@ -20,7 +21,8 @@ api.interceptors.response.use(
       const refresh = localStorage.getItem('refresh_token')
       if (refresh) {
         try {
-          const res = await axios.post('http://localhost:8000/api/auth/refresh/', { refresh })
+          // const res = await axios.post('http://localhost:8005/api/auth/refresh/', { refresh })
+          const res = await axios.post('https://adminapi.plsofttech.com', { refresh })
           localStorage.setItem('access_token', res.data.access)
           original.headers.Authorization = `Bearer ${res.data.access}`
           return api(original)

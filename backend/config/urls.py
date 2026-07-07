@@ -38,6 +38,9 @@ urlpatterns = [
 
     # Dashboard / reports
     path('api/reports/', include('reports.urls')),
+    
+    path('api/email-form/', include('email_form.urls')),
+    
 ]
 
 if settings.DEBUG:
